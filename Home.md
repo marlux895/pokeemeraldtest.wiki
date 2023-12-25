@@ -21,3 +21,50 @@ For now though, let's stick to that pentagon and build up from there.
 Note that, following this tutorial, **you won't be able to see contest stats anymore**. We'll be changing the function of the original graph, after all.
 
 Also, **the Pokéblock feeding screen will break**. If you value contests enough for them to be in your project, then I can only advise against using my method. 
+
+***
+
+Okay, so where do we start from?
+
+The relevant files for the condition graph are `pokenav_conditions.c` and `menu_specialized.c`, so go take a look at them.
+
+Hopefully most of the function names in that first file are quite self-explanatory. You may have noticed one called `GetMonConditionGraphData` deep in the file.
+
+Let's take a look at it:
+
+         menu->graph.conditions[loadId][CONDITION_COOL] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_COOL, NULL);
+         menu->graph.conditions[loadId][CONDITION_TOUGH] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_TOUGH, NULL);
+         menu->graph.conditions[loadId][CONDITION_SMART] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_SMART, NULL);
+         menu->graph.conditions[loadId][CONDITION_CUTE] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_CUTE, NULL);
+         menu->graph.conditions[loadId][CONDITION_BEAUTY] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_BEAUTY, NULL);
+
+You guessed it: this function reads each Pokémon's contest data. We can change what type of data it reads by changing the `MON_DATA` portion.
+
+Let's say we want to display Effort Values on the graph. It's as easy as replacing the `COOL`, `TOUGH`... part of the variable with `ATTACK_EV`, `DEFENSE_EV`...
+
+So the chunk of code will look like this:
+
+         menu->graph.conditions[loadId][CONDITION_COOL] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_ATTACK_EV, NULL);
+         menu->graph.conditions[loadId][CONDITION_TOUGH] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_DEFENSE_EV, NULL);
+         menu->graph.conditions[loadId][CONDITION_SMART] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_SPATK_EV, NULL);
+         menu->graph.conditions[loadId][CONDITION_CUTE] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_SPDEF_EV, NULL);
+         menu->graph.conditions[loadId][CONDITION_BEAUTY] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_SPEED_EV, NULL);
+
+Because we're working with a pentagon, there's only five stats we can display for now. I left out HP in this case.
+
+***
+
+Let's go to that second file now:
+
+        graph->conditions[id][CONDITION_COOL] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_COOL, NULL);
+        graph->conditions[id][CONDITION_TOUGH] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_TOUGH, NULL);
+        graph->conditions[id][CONDITION_SMART] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_SMART, NULL);
+        graph->conditions[id][CONDITION_CUTE] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_CUTE, NULL);
+        graph->conditions[id][CONDITION_BEAUTY] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_BEAUTY, NULL);
+
+Hey, this looks familiar...
+
+Yup, the function `GetConditionMenuMonConditions` does... the same as the other one. As far as I'm concerned, at least.
+
+No problem though, just modify the same portion, and we're golden! You can even try running `make` and see the progress for yourself.
+
