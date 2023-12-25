@@ -1,1 +1,1 @@
-Welcome to the pokeemeraldtest wiki!
+# Adding a graph that displays Pokémon stats
