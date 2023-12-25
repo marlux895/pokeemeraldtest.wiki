@@ -68,3 +68,4 @@ Yup, the function `GetConditionMenuMonConditions` does... the same as the other 
 
 No problem though, just modify the same portion, and we're golden! You can even try running `make` and see the progress for yourself.
 
+Now to the meat of the matter: **_let's make a hexagon_**!
