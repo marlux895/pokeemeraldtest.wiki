@@ -69,3 +69,30 @@ Yup, the function `GetConditionMenuMonConditions` does... the same as the other 
 No problem though, just modify the same portion, and we're golden! You can even try running `make` and see the progress for yourself.
 
 Now to the meat of the matter: **_let's make a hexagon_**!
+
+***
+
+Okay, first we have to add the _**constant**_ for the stat that we couldn't dosplay earlier.
+
+We do this by declaring it in the `enum` that handles mon conditions. Let's go to `include/menu_specialized.h`.
+
+        enum {
+            CONDITION_COOL,
+            CONDITION_TOUGH,
+            CONDITION_SMART,
+            CONDITION_SPEED,
+            CONDITION_CUTE,
+            CONDITION_BEAUTY,
+            CONDITION_COUNT
+        };
+
+        enum {
+            GRAPH_COOL,
+            GRAPH_BEAUTY,
+            GRAPH_CUTE,
+            GRAPH_SPEED,
+            GRAPH_SMART,
+            GRAPH_TOUGH,
+        };
+
+There are two of them here. You may notice that they are in a different order, 
