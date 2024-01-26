@@ -80,7 +80,6 @@ We do this by declaring it in the `enum` that handles mon conditions. Let's go t
             CONDITION_COOL,
             CONDITION_TOUGH,
             CONDITION_SMART,
-            CONDITION_SPEED,
             CONDITION_CUTE,
             CONDITION_BEAUTY,
             CONDITION_COUNT
@@ -90,9 +89,14 @@ We do this by declaring it in the `enum` that handles mon conditions. Let's go t
             GRAPH_COOL,
             GRAPH_BEAUTY,
             GRAPH_CUTE,
-            GRAPH_SPEED,
             GRAPH_SMART,
             GRAPH_TOUGH,
         };
 
-There are two of them here. You may notice that they are in a different order, 
+There are two of them here. 
+
+You may notice that they are in a different order: they both start from the top of the graph, but the first goes counter-clockwise, while the latter is clockwise.
+
+Here's an image of the graph so you get an idea:
+
+![graph](https://github.com/marlux895/pokeemeraldtest/assets/141656905/a4df9d9c-f36c-4780-bdba-028b182d43e1)
