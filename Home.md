@@ -236,6 +236,13 @@ What was the bottom of our hexagon again? That's right, our `extra` vertex. So w
 
 Do this for both halves of the graph, and we're set.
 
+***
+
+Now for some trigonometry headaches, _**yay**_!
+
+...or that's what I would say if it weren't **piss easy** to do!
+
+Let's head a little down on that same file we were in. `ConditionGraph_CalcPositions` is the name.
 
 
 
