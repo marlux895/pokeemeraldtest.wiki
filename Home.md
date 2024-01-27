@@ -97,7 +97,7 @@ There are two of them here.
 
 You may notice that they are in a different order: they both start from the top of the graph, but the first goes counter-clockwise, while the latter is clockwise.
 
-Here's an image of the graph so you get an idea:
+Here's an image of the graph so you get the idea:
 
 ![graph](https://github.com/marlux895/pokeemeraldtest/assets/141656905/a4df9d9c-f36c-4780-bdba-028b182d43e1)
 
@@ -105,4 +105,25 @@ From this to an hexagon...
 
 The most sensible thing to do would be adding a point at the `bottom` of the graph, between the `smart` and `cute` points.
 
-That being said, you can do whatever. I'm just making life easier by taking advantage of what we already have.
+So, we're going to add the extra constant between smart and cute:
+
+```diff
+        enum {
+            CONDITION_COOL,
+            CONDITION_TOUGH,
+            CONDITION_SMART,
++           CONDITION_EXTRA,
+            CONDITION_CUTE,
+            CONDITION_BEAUTY,
+            CONDITION_COUNT
+        };
+
+        enum {
+            GRAPH_COOL,
+            GRAPH_BEAUTY,
+            GRAPH_CUTE,
++           GRAPH_EXTRA,
+            GRAPH_SMART,
+            GRAPH_TOUGH,
+        };
+```
