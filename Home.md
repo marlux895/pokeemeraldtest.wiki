@@ -160,4 +160,46 @@ Here, in `menu_specialized.c`, we can find the functions that calculate each lin
 
 They're called `ConditionGraph_CalcRightHalf` and `ConditionGraph_CalcLeftHalf`, and they calculate the lines of each half of the graph.
 
-Inside them, we'll find the function we are looking for: **`ConditionGraph_CalcLine`**. 
+Inside them, we'll find the function we are looking for: **`ConditionGraph_CalcLine`**. We want to change some of their parameters. 
+
+Each instance of the function includes a small comment explaining which line it calculates. Really useful!
+
+In `ConditionGraph_CalcRightHalf`, the line from cute to smart is calculated. Since it's a pentagon, this line crosses the center line, so the function needs to include part of the left half. 
+
+This takes the form of `graph->scanlineLeft[0]` as the last parameter of the `CalcLine` function:
+
+         ConditionGraph_CalcLine(graph, graph->scanlineRight[0], 
+         &graph->curPositions[GRAPH_CUTE], &graph->curPositions[GRAPH_SPEED], i, graph->scanlineLeft[0]);
+
+$${\color{lightgreen}     ↑↑↑ }$$
+
+Let's modify this function to make a line from `cute` to `extra`.
+
+***
+
+Now... you'd think that, by making this an hexagon, this line wouldn't cross the center anymore.
+
+And you'd be right, but we still need to keep that `scanlineLeft` parameter. If we don't, the whole thing _**will**_ go crazy, you can try it!
+
+With that in mind, it's just a matter of changing the `GRAPH_SMART` to `GRAPH_EXTRA` everywhere after the comment.
+
+***
+
+We still only have 5 sides coded in, though.
+
+Let's go to the left side of the graph, `ConditionGraph_CalcLeftHalf`.
+
+Here, there's only `two` sides that are calculated, since the bottom line of the pentagon is calculated in the right half.
+
+To code this last line, we're going to try and understand some of the parameters in the `CalcLine` function. Specifically that `dir` boolean.
+
+***
+
+See, by looking at the code we modified just earlier, we may notice a little variable called `i`:
+
+```diff
+        // Calculate Cute -> Speed line
+~~~>    i = (graph->curPositions[GRAPH_CUTE].y <= graph->curPositions[GRAPH_SPEED].y);
+
+        ConditionGraph_CalcLine(graph, graph->scanlineRight[0], &graph->curPositions[GRAPH_CUTE], &graph->curPositions[GRAPH_SPEED], i, graph->scanlineLeft[0]);
+```
