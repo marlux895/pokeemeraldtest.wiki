@@ -171,7 +171,7 @@ This takes the form of `graph->scanlineLeft[0]` as the last parameter of the `Ca
          ConditionGraph_CalcLine(graph, graph->scanlineRight[0], 
          &graph->curPositions[GRAPH_CUTE], &graph->curPositions[GRAPH_SPEED], i, graph->scanlineLeft[0]);
 
-$${\color{lightgreen}        -----                 ↑↑↑ }$$
+$${\color{lightgreen}        ----------               ↑↑↑ }$$
 
 Let's modify this function to make a line from `cute` to `extra`.
 
