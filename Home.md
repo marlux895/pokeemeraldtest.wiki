@@ -44,23 +44,23 @@ Let's say we want to display Effort Values on the graph. It's as easy as replaci
 
 So the chunk of code will look like this:
 
-         menu->graph.conditions[loadId][CONDITION_COOL] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_ATTACK_EV, NULL);
-         menu->graph.conditions[loadId][CONDITION_TOUGH] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_DEFENSE_EV, NULL);
-         menu->graph.conditions[loadId][CONDITION_SMART] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_SPATK_EV, NULL);
-         menu->graph.conditions[loadId][CONDITION_CUTE] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_SPDEF_EV, NULL);
-         menu->graph.conditions[loadId][CONDITION_BEAUTY] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_SPEED_EV, NULL);
+         menu->graph.conditions[loadId][CONDITION_COOL] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_HP_EV, NULL);
+         menu->graph.conditions[loadId][CONDITION_TOUGH] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_SPATK_EV, NULL);
+         menu->graph.conditions[loadId][CONDITION_SMART] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_SPDEF_EV, NULL);
+         menu->graph.conditions[loadId][CONDITION_CUTE] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_DEF_EV, NULL);
+         menu->graph.conditions[loadId][CONDITION_BEAUTY] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_ATK_EV, NULL);
 
-Because we're working with a pentagon, there's only five stats we can display for now. I left out HP in this case.
+Because we're working with a pentagon, there's only five stats we can display for now. I left out `Speed` in this case.
 
 ***
 
 Let's go to that second file now:
 
-        graph->conditions[id][CONDITION_COOL] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_COOL, NULL);
-        graph->conditions[id][CONDITION_TOUGH] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_TOUGH, NULL);
-        graph->conditions[id][CONDITION_SMART] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_SMART, NULL);
-        graph->conditions[id][CONDITION_CUTE] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_CUTE, NULL);
-        graph->conditions[id][CONDITION_BEAUTY] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_BEAUTY, NULL);
+         graph->conditions[id][CONDITION_COOL] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_COOL, NULL);
+         graph->conditions[id][CONDITION_TOUGH] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_TOUGH, NULL);
+         graph->conditions[id][CONDITION_SMART] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_SMART, NULL);
+         graph->conditions[id][CONDITION_CUTE] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_CUTE, NULL);
+         graph->conditions[id][CONDITION_BEAUTY] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_BEAUTY, NULL);
 
 Hey, this looks familiar...
 
@@ -128,11 +128,35 @@ So, we're going to add the extra constant between smart and cute:
         };
 ```
 
-We could change the names of the constants, but it's _**really**_ tedious, so let's just go with this.
+We could change the names of the constants, but it's _**really**_ tedious to do manually, so let's just go with this.
 
+***
 
+Okay, remember those things we changed in `pokenav_conditions.c` and `menu_specialized.c`?
 
+Let's go back to them; we'll add the lines for the `extra` condition. Just use the existing ones as reference:
 
+```diff
+         menu->graph.conditions[loadId][CONDITION_COOL] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_HP_EV, NULL);
+         menu->graph.conditions[loadId][CONDITION_TOUGH] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_SPATK_EV, NULL);
+         menu->graph.conditions[loadId][CONDITION_SMART] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_SPDEF_EV, NULL);
++        menu->graph.conditions[loadId][CONDITION_EXTRA] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_SPEED_EV, NULL);
+         menu->graph.conditions[loadId][CONDITION_CUTE] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_DEF_EV, NULL);
+         menu->graph.conditions[loadId][CONDITION_BEAUTY] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_ATK_EV, NULL); 
 
+         graph->conditions[id][CONDITION_COOL] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_HP_EV, NULL);
+         graph->conditions[id][CONDITION_TOUGH] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_SPATK_EV, NULL);
+         graph->conditions[id][CONDITION_SMART] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_SPDEF_EV, NULL);
++        graph->conditions[id][CONDITION_EXTRA] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_SPEED_EV, NULL);
+         graph->conditions[id][CONDITION_CUTE] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_DEF_EV, NULL);
+         graph->conditions[id][CONDITION_BEAUTY] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_ATK_EV, NULL);
+```
 
+Now that we've declared all _**six**_ points of the hexagon, we need to draw the _**lines**_ that connect them.
+
+***
+
+Here, in `menu_specialized.c`, we can find the functions that calculate each line of the graph.
+
+They're called `ConditionGraph_CalcRightHalf` and `ConditionGraph_CalcLeftHalf`. You can probably guess what each of them do.
 
