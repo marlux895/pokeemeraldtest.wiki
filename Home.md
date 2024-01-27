@@ -127,3 +127,12 @@ So, we're going to add the extra constant between smart and cute:
             GRAPH_TOUGH,
         };
 ```
+
+We could change the names of the constants, but it's _**really**_ tedious, so let's just go with this.
+
+
+
+
+
+
+
