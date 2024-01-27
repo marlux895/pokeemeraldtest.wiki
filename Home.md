@@ -288,7 +288,7 @@ The first vertex of the right half is at an angle of `30°` from the center.
 
 `107 - 64 = 43`, so we could change that `51` to a `43` and call it a day, right?
 
-...well, you can try adding 43 over and over and check the results. The results are not very accurate.
+...well, you can try adding 43 over and over and check the results. They are not very accurate.
 
 Don't let that dissuade you, though. We can tweak those coordinates on the fly _**really**_ easily.
 
@@ -320,3 +320,38 @@ They are spot on, yessir!
 We should have an asset ready by now, since both the `sConditionToLineLength` array and the `lineLength` variable depend on how big you want your shape to be!
 
 Besides, the `menu_specialized.h` header file also needs to be changed according to our new asset!
+
+So, let's get drawing. Take the `graph.png` file in `graphics/pokenav/condition`, and remove that pesky pentagon!
+
+And please, _**for the love of god**_, use `Aseprite` for this. Nothing even comes close to it regarding pixel-art.
+
+Now, draw a vertical line where the center of the pentagon was. Try to draw an regular hexagon as best as you can, and make sure it fits inside of the light blue area of the image.
+
+Once you're satisfied, measure the distance between the center of your hexagon and its top vertex. In pixels, obviously.
+
+Let's go to that `sConditionToLineLength` array and modify its values. Its... _**two hundred and fifty-six**_ values... have fun! Make sure that the last values are equal to that measurement you did earlier. The first values can be whatever you want. Just make the numbers progressively bigger. 
+
+***
+
+Now to that header file, `menu_specialized.h`:
+
+        #define CONDITION_GRAPH_TOP_Y  56
+        #define CONDITION_GRAPH_BOTTOM_Y 121
+        #define CONDITION_GRAPH_HEIGHT  (CONDITION_GRAPH_BOTTOM_Y - CONDITION_GRAPH_TOP_Y + 1)
+        #define CONDITION_GRAPH_CENTER_X 155
+        #define CONDITION_GRAPH_CENTER_Y ((CONDITION_GRAPH_BOTTOM_Y + CONDITION_GRAPH_TOP_Y) / 2 + 3)
+
+See these? The names are pretty self-explanatory, right? 
+
+You want to change these values according to your asset. But you don't have to be exactly accurate; in fact, **leave it some leeway**, so nothing breaks like it did with clueless me for the longest time. Just go like 5-10 pixels over the actual value and you'll be fine.
+
+For that last `define` though, you can just remove that nonsense and input the actual coordinate like with the `define` above it.
+
+
+***
+
+If you want to display IVs instead of EVs, just change the lenght of the `sConditionToLineLength` array to 32 members, and replace that `MAX_CONDITION`(255) with `MAX_PER_STAT_IVS` (31). Change the progression accordingly.
+
+And that's all! Test it, tweak the `posIdx`'s until you're happy, and enjoy!
+
+Hope I was of help, and that I made myself clear enough. Cheers!
