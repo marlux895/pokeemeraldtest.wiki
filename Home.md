@@ -318,3 +318,5 @@ They are spot on, yessir!
 ...but I forgot the most important thing: **DRAWING THE DAMN HEXAGON**!
 
 We should have an asset ready by now, since both the `sConditionToLineLength` array and the `lineLength` variable depend on how big you want your shape to be!
+
+Besides, the `menu_specialized.h` header file also needs to be changed according to our new asset!
