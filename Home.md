@@ -244,6 +244,40 @@ Now for some trigonometry headaches, _**yay**_!
 
 Let's head a little down on that same file we were in. `ConditionGraph_CalcPositions` is the name.
 
+This is the function that actually calculates the current positions of the stats in the graph.
+
+Take a quick look inside, and you may notice a little array called `gSineTable`. It holds the values for a lot of sines (as a function of `x`), which we'll need for calculating the angle of each point from the center.
+
+The actual values can be seen in `trig.c`. We'll neeed to see them, and study them for a bit. Let's start by understanding the `y` coordinates.
+
+***
+
+Let's take a perfect pentagon, resting on its side.
+
+If we take the first vertex of its right half, its angle from the center would be of `18°`.
+
+`sin(18°)` equals roughly `0.31`, so let's look for a value that's similar on the array.
+
+After skimming through, you'll have seen several instances of `0.3125`, which is perfect. The values of `x` for it are `13`, `115` and `269`. Keep them in mind.
+
+***
+
+Now, looking again in `ConditionGraph_CalcPositions`, we'll see the equality that calculates the `y` coordinates:
+
+    positions[posIdx].y = CONDITION_GRAPH_CENTER_Y - ((lineLength * gSineTable[sinIdx]) >> 8);
+
+See that `gSineTable[sinIdx]`? It will get the value of the sine array in the `sinIdx` position. Here, `sinIdx` functions as `x` in `trig.c`.
+
+Now, if you look a bit above that line, you'll see that `sinIdx` is set to `64` before anything happens! Even worse, every vertex adds another `51` to it!
+
+A value of `13` is not possible now... but `64 + 51` is `115`! 
+
+Unsurprisingly, the code of the pentagon calculates the correct values of sines
+
+
+
+
+
 
 
 
