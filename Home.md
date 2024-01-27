@@ -100,3 +100,9 @@ You may notice that they are in a different order: they both start from the top 
 Here's an image of the graph so you get an idea:
 
 ![graph](https://github.com/marlux895/pokeemeraldtest/assets/141656905/a4df9d9c-f36c-4780-bdba-028b182d43e1)
+
+From this to an hexagon...
+
+The most sensible thing to do would be adding a point at the `bottom` of the graph, between the `smart` and `cute` points.
+
+That being said, you can do whatever. I'm just making life easier by taking advantage of what we already have.
