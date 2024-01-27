@@ -152,7 +152,7 @@ Let's go back to them; we'll add the lines for the `extra` condition. Just use t
          graph->conditions[id][CONDITION_BEAUTY] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_ATK_EV, NULL);
 ```
 
-Now that we've declared all _**six**_ points of the hexagon, we need to draw the _**lines**_ that connect them.
+Now that we've declared all _**six**_ points of the hexagon, we need to draw the _**lines**_ that connect them. The _**sides**_, if you will.
 
 ***
 
