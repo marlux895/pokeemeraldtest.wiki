@@ -158,5 +158,6 @@ Now that we've declared all _**six**_ points of the hexagon, we need to draw the
 
 Here, in `menu_specialized.c`, we can find the functions that calculate each line of the graph.
 
-They're called `ConditionGraph_CalcRightHalf` and `ConditionGraph_CalcLeftHalf`. You can probably guess what each of them do.
+They're called `ConditionGraph_CalcRightHalf` and `ConditionGraph_CalcLeftHalf`, and they calculate the lines of each half of the graph.
 
+Inside them, we'll find the function we are looking for: **`ConditionGraph_CalcLine`**. 
