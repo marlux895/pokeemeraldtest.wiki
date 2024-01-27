@@ -272,12 +272,49 @@ Now, if you look a bit above that line, you'll see that `sinIdx` is set to `64` 
 
 A value of `13` is not possible now... but `64 + 51` is `115`! 
 
-Unsurprisingly, the code of the pentagon calculates the correct values of sines
+Unsurprisingly, `sinIdx` is set in a way that gets the correct sines for each vertex of a pentagon. Cool code! 
 
+Let's modify it so gets the correct sines for an _**hexagon**_!
 
+***
 
+Now let's take a perfect hexagon, resting on one of its vertices, just like we're gonna display it on the screen.
 
+The first vertex of the right half is at an angle of `30°` from the center. 
 
+`sin(30°)` is `0.5`, so let's find anything that comes the closest to it in the array. `0.4921875` would be it, so `x` can be `21`, `107` and `277`.
 
+`21` seems too small, so we'll start at `107`.
 
+`107 - 64 = 43`, so we could change that `51` to a `43` and call it a day, right?
 
+...well, you can try adding 43 over and over and check the results. The results are not very accurate.
+
+Don't let that dissuade you, though. We can tweak those coordinates on the fly _**really**_ easily.
+
+For instance, if we do this simple modification:
+
+```diff
+        if (posIdx == GRAPH_CUTE)
+-            sinIdx ++;
++            sinIdx --;
+```
+
+And make it so it happens not only when in the `CUTE` `posIdx`, but also in the `TOUGH` one:
+
+```diff
+-        if (posIdx == GRAPH_CUTE)
++        if (posIdx == GRAPH_CUTE || posIdx == GRAPH_TOUGH)
+```
+
+All of a sudden, everything falls into place. Try this and look at the values you get on the array for each angle.
+
+`0.4921875` , `-0.4921875` , `-1` , `-0.4921875` , `0.4921875`  (the top vertex doesn't use the sine table)
+
+They are spot on, yessir!
+
+***
+
+...but I forgot the most important thing: **DRAWING THE DAMN HEXAGON**!
+
+We should have an asset ready by now, since both the `sConditionToLineLength` array and the `lineLength` variable depend on how big you want your shape to be!
