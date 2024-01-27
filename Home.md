@@ -197,9 +197,46 @@ To code this last line, we're going to try and understand some of the parameters
 
 See, by looking at the code we modified just earlier, we may notice a little variable called `i`:
 
-```diff
-        // Calculate Cute -> Speed line
-~~~>    i = (graph->curPositions[GRAPH_CUTE].y <= graph->curPositions[GRAPH_SPEED].y);
 
-        ConditionGraph_CalcLine(graph, graph->scanlineRight[0], &graph->curPositions[GRAPH_CUTE], &graph->curPositions[GRAPH_SPEED], i, graph->scanlineLeft[0]);
+    // Calculate Cute -> Extra line
+    i = (graph->curPositions[GRAPH_CUTE].y <= graph->curPositions[GRAPH_SPEED].y);
+
+This inequality can be either `TRUE` or `FALSE`, so `i` defines a boolean value.
+
+This value is used as the `dir` parameter in `CalcLine`, and it defines whether or not the line is going up or down. For reference, the `y` value starts at `0` from the top of the screen.
+
+However, what is true in the right half of the graph becomes false in the left! 
+
+Here's an image in hopes that you understand it, because I sure had a hard time!
+
+![image](https://github.com/marlux895/pokeemeraldtest/assets/141656905/d9c3ba95-df16-4def-93cc-9a0a8c466baa)
+
+This may be totally wrong for what I know, but it works for what we're going to do.
+
+Now, we'll take the code for the `cute-extra` line and put it here in `CalcLeftHalf`, but we'll have to invert that inequality, so `TRUE` becomes `FALSE` and viceversa!
+
+```diff
++    // Calculate Smart -> Extra line
++    i = (graph->curPositions[GRAPH_SMART].y > graph->curPositions[GRAPH_EXTRA].y);
+
++    ConditionGraph_CalcLine(graph, graph->scanlineLeft[0], &graph->curPositions[GRAPH_SMART], &graph->curPositions[GRAPH_EXTRA], i, NULL);
 ```
+
+That's it for the line calc!
+
+***
+
+There's still some things to correct here, though.
+
+If we go to the code at `//Clear after new bottom`, we can see there's this `graph->bottom` value being compared to both `smart` and `cute`.
+
+When changing Pokémon in the graph screen, the new mon may have lower stats. So the graph needs to clear the scanlines below the bottom point of their displayed stats, down to the very bottom of the hexagon.
+
+What was the bottom of our hexagon again? That's right, our `extra` vertex. So we're gonna replace `graph->bottom` with the current `y` value of the extra stat: `curPositions[GRAPH_EXTRA].y`.
+
+Do this for both halves of the graph, and we're set.
+
+
+
+
+
