@@ -72,7 +72,7 @@ Now to the meat of the matter: **_let's make a hexagon_**!
 
 ***
 
-Okay, first we have to add the _**constant**_ for the stat that we couldn't dosplay earlier.
+Okay, first we have to add the _**constant**_ for the stat that we couldn't display earlier.
 
 We do this by declaring it in the `enum` that handles mon conditions. Let's go to `include/menu_specialized.h`.
 
