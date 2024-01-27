@@ -222,7 +222,9 @@ Now, we'll take the code for the `cute-extra` line and put it here in `CalcLeftH
 +    ConditionGraph_CalcLine(graph, graph->scanlineLeft[0], &graph->curPositions[GRAPH_SMART], &graph->curPositions[GRAPH_EXTRA], i, NULL);
 ```
 
-That's it for the line calc!
+We don't need to add the `graph->scanlineLeft[0]` at the end here. Just put a `NULL` there.
+
+And that's it for the line calc!
 
 ***
 
@@ -325,7 +327,7 @@ So, let's get drawing. Take the `graph.png` file in `graphics/pokenav/condition`
 
 And please, _**for the love of god**_, use `Aseprite` for this. Nothing even comes close to it regarding pixel-art.
 
-Now, draw a vertical line where the center of the pentagon was. Try to draw an regular hexagon as best as you can, and make sure it fits inside of the light blue area of the image.
+Now, draw a vertical line where the center of the pentagon was. Try to draw a regular hexagon as best as you can, and make sure it fits inside of the light blue area of the image.
 
 Once you're satisfied, measure the distance between the center of your hexagon and its top vertex. In pixels, obviously.
 
@@ -343,7 +345,7 @@ Now to that header file, `menu_specialized.h`:
 
 See these? The names are pretty self-explanatory, right? 
 
-You want to change these values according to your asset. But you don't have to be exactly accurate; in fact, **leave it some leeway**, so nothing breaks like it did with clueless me for the longest time. Just go like 5-10 pixels over the actual value and you'll be fine.
+You want to change these values according to your asset. But you don't have to be exactly accurate; in fact, **leave some leeway**, so nothing breaks like it did with clueless me for the longest time. Just go like 5-10 pixels over the actual value and you'll be fine.
 
 For that last `define` though, you can just remove that nonsense and input the actual coordinate like with the `define` above it.
 
