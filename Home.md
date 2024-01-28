@@ -276,7 +276,7 @@ A value of `13` is not possible now... but `64 + 51` is `115`!
 
 Unsurprisingly, `sinIdx` is set in a way that gets the correct sines for each vertex of a pentagon. Cool code! 
 
-Let's modify it so gets the correct sines for an _**hexagon**_!
+Let's modify it so it gets the correct sines for an _**hexagon**_!
 
 ***
 
