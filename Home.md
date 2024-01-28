@@ -352,7 +352,7 @@ For that last `define` though, you can just remove that nonsense and input the a
 
 ***
 
-If you want to display IVs instead of EVs, just change the lenght of the `sConditionToLineLength` array to 32 members, and replace that `MAX_CONDITION`(255) with `MAX_PER_STAT_IVS` (31). Change the progression accordingly.
+If you want to display IVs instead of EVs, just change the length of the `sConditionToLineLength` array to 32 members, and replace that `MAX_CONDITION`(255) with `MAX_PER_STAT_IVS` (31). Change the progression accordingly.
 
 And that's all! Test it, tweak the `posIdx`'s until you're happy, and enjoy!
 
